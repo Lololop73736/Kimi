@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Geo / Liyue Theme — Dark */
+    --background: 36 18% 9%;
+    --background-light: 36 14% 12%;
+    --foreground: 40 30% 94%;
+    --card: 36 16% 14%;
+    --card-foreground: 40 30% 94%;
+    --popover: 36 16% 14%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 42 45% 56%;
+    --primary-dark: 42 43% 42%;
+    --primary-light: 42 50% 77%;
+    --primary-foreground: 36 18% 9%;
+    --secondary: 36 16% 14%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 36 16% 14%;
+    --muted-foreground: 36 18% 48%;
+    --accent: 42 45% 56%;
+    --accent-foreground: 36 18% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 45% 56% / 0.15;
+    --input: 36 16% 14%;
+    --ring: 42 45% 56%;
+    --radius: 0.75rem;
+
+    /* Geo element color */
+    --geo: 42 95% 59%;
+
+    /* Custom design tokens */
+    --color-bg: #1A1814;
+    --color-bg-light: #242019;
+    --color-surface: #2E2A22;
+    --color-primary: #C8A45C;
+    --color-primary-dark: #9A7B3D;
+    --color-primary-light: #E8D5A3;
+    --color-text: #F5F0E6;
+    --color-text-secondary: #B8A88A;
+    --color-text-tertiary: #7A6E5A;
+    --color-border: rgba(200, 164, 92, 0.15);
+    --color-geo: #FAB632;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --section-padding-y: clamp(80px, 10vh, 120px);
+    --content-max-width: 1200px;
+    --page-padding-x: clamp(24px, 5vw, 80px);
+    --grid-gap: 32px;
+    --card-padding: 32px;
+
+    --transition-default: all 0.3s ease;
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 40px rgba(200, 164, 92, 0.2);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background-color: rgba(200, 164, 92, 0.3);
+    color: var(--color-text);
+  }
+}
+
+@layer components {
+  .container-custom {
+    max-width: var(--content-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--page-padding-x);
+    padding-right: var(--page-padding-x);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-default);
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 40px;
+    background-color: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    border: 1px solid var(--color-primary);
+    cursor: pointer;
+    transition: var(--transition-default);
+    text-decoration: none;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    transform: translateY(-2px);
+  }
+
+  .text-caption {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .geo-glow {
+    box-shadow: 0 0 40px rgba(200, 164, 92, 0.2);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
